@@ -1,4 +1,5 @@
 #include <stdbool.h>
+#include <stdint.h>
 #include <stdlib.h>
 
 volatile int pixel_buffer_start; // global variable
@@ -120,7 +121,7 @@ void plot_pixel(int x, int y, short int line_color)
 {
     volatile short int *one_pixel_address;
         
-        one_pixel_address = pixel_buffer_start + (y << 10) + (x << 1);
+        one_pixel_address = (volatile short int *)((uintptr_t)pixel_buffer_start + (y << 10) + (x << 1));
         
         *one_pixel_address = line_color;
 }

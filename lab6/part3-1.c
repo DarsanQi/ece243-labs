@@ -2,7 +2,7 @@
 #define HIGH 0xFFFFFF
 #define LOW 0x0
 
-int mapToNumSamples(int switch_value);
+double mapToNumSamples(int switch_value);
 
 const double c_octave[10] = { 261.63, 293.66, 329.63, 349.23, 392, 440, 493.88, 523.25, 587.33, 659.25 };
 
@@ -23,7 +23,7 @@ int main()
     volatile unsigned int* LED_ptr = (unsigned int*)LEDR_BASE;
 
     int writing_value = HIGH, switch_value;
-    int current_count = 0, 
+    int current_count = 0;
     double count_max = 0;
 
     while (1)
